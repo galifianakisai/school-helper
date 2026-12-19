@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://telegram.org https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src blob:"
+  /><title>School Helper</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b100e;
+      color: #f1f5f2;
+      font:
+        16px/1.48 system-ui,
+        sans-serif;
+      overflow-wrap: anywhere;
+      --green: #86efac;
+      --muted: #a9bcb0;
+      color-scheme: dark;
+    }
+    main,
+    header,
+    nav {
+      max-width: 740px;
+      margin: auto;
+    }
+    main {
+      padding: 0 16px 110px;
+      animation: fade 0.2s;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      padding: 15px 16px 10px;
+      font-weight: 650;
+    }
+    header svg {
+      color: var(--green);
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #101914;
+      border-top: 1px solid #26352c;
+      padding: 9px 3px 12px;
+      gap: 0;
+    }
+    nav button {
+      flex: 1;
+      background: none;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 0 0 4px;
+      min-width: 0;
+      font-weight: 500;
+    }
+    svg {
+      width: 23px;
+      height: 23px;
+      vertical-align: middle;
+    }
+    nav svg {
+      display: block;
+      margin: auto auto 4px;
+      width: 50px;
+      height: 31px;
+      padding: 4px;
+    }
+    nav .on svg {
+      background: #204632;
+      border-radius: 22px;
+    }
+    nav .on {
+      color: var(--green);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 10px 0;
+    }
+    h1 {
+      font-size: 27px;
+      line-height: 1.2;
+      letter-spacing: -0.7px;
+    }
+    h2 {
+      font-size: 19px;
+      margin-top: 22px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    small,
+    .dim,
+    label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      border: 0;
+      border-radius: 14px;
+      min-height: 43px;
+      max-width: 100%;
+      color: inherit;
+    }
+    button {
+      background: #22362b;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 13px;
+      color: var(--green);
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    input,
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+      background: #101914;
+      border: 1px solid #314238;
+      padding: 10px;
+      margin: 5px 0;
+      color: #f1f5f2;
+      font-size: 16px;
+      min-width: 0;
+    }
+    textarea {
+      min-height: 108px;
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 0;
+      flex: none;
+      accent-color: #22c55e;
+    }
+    article,
+    .card {
+      background: #18241d;
+      padding: 15px;
+      border-radius: 19px;
+      margin: 11px 0;
+    }
+    .hero {
+      background: #133924;
+      padding: 20px;
+      border: 1px solid #215338;
+    }
+    .hero h1 {
+      font-size: 25px;
+    }
+    .primary,
+    .chips .on {
+      background: #72e79d;
+      color: #092615;
+    }
+    .wide {
+      width: 100%;
+      margin: 6px 0;
+    }
+    .link {
+      background: none;
+      padding: 6px;
+    }
+    .row > * {
+      min-width: 0;
+    }
+    .grow {
+      flex: 1;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow: auto;
+      margin: 11px 0;
+      scrollbar-width: none;
+    }
+    .chips button {
+      white-space: nowrap;
+      border-radius: 30px;
+      font-size: 13px;
+      min-height: 38px;
+    }
+    .red {
+      color: #ffafa2;
+    }
+    .mint {
+      color: var(--green);
+    }
+    .line {
+      border-top: 1px solid #314238;
+      margin: 11px 0;
+    }
+    .lesson {
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lesson + .lesson {
+      border-top: 1px solid #29382e;
+    }
+    .time {
+      font-variant-numeric: tabular-nums;
+      width: 50px;
+      flex: none;
+      font-size: 14px;
+    }
+    .left {
+      text-align: left;
+    }
+    .pre {
+      white-space: pre-wrap;
+    }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .days button {
+      padding: 8px 0;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+    .days .on {
+      background: var(--green);
+      color: #082518;
+    }
+    progress {
+      width: 100%;
+      height: 8px;
+      accent-color: #52df8a;
+    }
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      left: 6%;
+      right: 6%;
+      text-align: center;
+      pointer-events: none;
+      background: #d8fbe6;
+      color: #122719;
+      padding: 12px;
+      border-radius: 16px;
+      z-index: 5;
+    }
+    #loading {
+      background: #204632;
+      padding: 12px;
+      text-align: center;
+      animation: pulse 1s infinite alternate;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+    }
+    .book {
+      color: #f1f5f2;
+      display: block;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .plot {
+      width: 100%;
+      height: auto;
+    }
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    @keyframes fade {
+      from {
+        opacity: 0.5;
+        transform: translateY(4px);
+      }
+    }
+    @keyframes pulse {
+      to {
+        opacity: 0.65;
+      }
+    }
+    .journal {
+      min-width: 105px;
+      border: 1px solid #39694f;
+      background: #153422;
+      color: #a6f5c2;
+    }
+    .notes summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .notes[open] summary {
+      color: #86efac;
+    }
+    .fact {
+      border-top: 1px solid #304537;
+      margin: 13px 0;
+      padding-top: 12px;
+      line-height: 1.55;
+    }
+    .fact b {
+      color: #aff7c6;
+    }
+    .notes .wide {
+      margin-top: 9px;
+    }
+  </style>
+  <header id="head"></header>
+  <div id="loading" hidden>Распознаю текст на телефоне…</div>
+  <main id="root"></main>
+  <nav id="nav"></nav>
+  <div hidden id="toast"></div>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="device.js"></script>
+  <script src="week.js"></script>
+  <script src="data.js"></script>
+  <script src="boot.js"></script>
+</html>
